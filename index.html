@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Applejack Reborn • EvoCity</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081620;color:#f7f7ec;font:16px Arial,sans-serif;overflow:hidden;--accent:#84edcc}
+#scene,.shade{position:absolute;width:100%;height:100%;inset:0}.shade{background:linear-gradient(90deg,rgba(4,17,28,.94),rgba(4,17,28,.72) 32%,transparent 72%),linear-gradient(transparent 65%,#07141e 98%)}
+header,footer,main{position:absolute;left:6%;right:6%}header,footer,.identity{display:flex;align-items:center}header{top:7%;justify-content:space-between}
+#logo{width:clamp(44px,5vw,88px);height:clamp(44px,5vw,88px);margin-right:1.3vw}b{font-size:clamp(17px,1.7vw,34px);letter-spacing:-.04em}small,.tag,#map,#counter{font:bold clamp(10px,.85vw,18px) monospace;letter-spacing:.14em;text-transform:uppercase}
+small{display:block;margin-top:6px;color:var(--accent)}#map{border:1px solid #ffffff52;border-radius:30px;padding:12px 18px;background:#06132455}
+main{top:32%;right:auto;width:54%}.tag{color:var(--accent)}h1{font-size:min(6.3vw,11vh);line-height:.98;letter-spacing:-.061em;margin:2.5vh 0;font-weight:800}p{font-size:min(1.54vw,3.1vh);line-height:1.48;max-width:34em;color:#e2eeee;margin:0;text-shadow:0 1px 4px #091d2e}
+#copy{transition:opacity .38s}#dots{display:flex;margin-top:4vh;align-items:center}i{width:1.9vw;height:3px;background:#ffffff44;margin-right:6px}i.on{background:var(--accent)}#counter{margin-right:16px}
+footer{bottom:7%;width:51%;display:block}#status{display:flex;align-items:center;white-space:nowrap;font-size:clamp(12px,1.05vw,21px);color:#ccd8dd}#label{overflow:hidden;text-overflow:ellipsis}#count{margin-left:auto;padding-left:15px}#track{margin-top:14px;height:3px;background:#ffffff22;overflow:hidden}#bar{height:100%;background:var(--accent);transition:width .35s;width:23%;animation:scan 2.4s infinite alternate ease-in-out}
+@keyframes scan{to{transform:translateX(335%)}}@media(max-aspect-ratio:4/3){main{width:68%}h1{font-size:7.6vw}p{font-size:2.3vw}footer{width:58%}}
+</style>
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop id="top" stop-color="#174660"/><stop id="base" offset="1" stop-color="#feb280"/></linearGradient>
+<pattern id="windows" width="21" height="27" patternUnits="userSpaceOnUse"><path fill="#ffcf98" opacity=".62" d="M1 1h5v7H1zM11 1h5v7h-5zM11 14h5v7h-5z"/></pattern></defs>
+<rect width="1600" height="900" fill="url(#sky)"/><circle id="sun" cx="1170" cy="328" r="145" fill="#ffe6af"/>
+<g id="stars"/><g id="town"/>
+<path d="M0 696H1600V900H0Z" fill="#102a3c"/><g id="water"/>
+<g stroke="#0a1826" fill="none">
+<path d="M-10 642Q680 661 945 436 Q1240 797 1510 340Q1580 461 1680 470" stroke-width="6"/>
+<path d="M-10 651Q680 670 945 445 Q1240 806 1510 349Q1580 470 1680 479" stroke-width="2"/>
+<g id="cables"/>
+<path d="M941 770V419M959 770V430M1500 800V324M1524 800V336" stroke-width="14"/>
+<path d="M0 669L1600 624" stroke-width="30"/><path d="M0 648L1600 603" stroke-width="4"/>
+<path d="M0 655L1600 610" stroke="#ffd593" stroke-width="3" stroke-dasharray="4 28"/>
+<path d="M0 680L1600 635" stroke="#284054" stroke-width="4" stroke-dasharray="18 4"/></g></svg>
+<div class="shade"></div>
+<header><div class="identity"><svg id="logo" viewBox="0 0 96 96"><rect width="96" height="96" rx="23" fill="#80efc8"/><path fill="#092331" d="M48 30C49 17 60 12 72 13Q68 29 48 30M47 34C14 18 10 56 31 78C37 84 43 78 48 78C56 78 60 85 67 76C87 49 79 21 47 34Z"/><path d="M34 68L47 41H51L64 68H56L49 51L42 68Z" fill="#80efc8"/></svg>
+<div><b>Applejack Reborn</b><small>Semi-serious CityRP</small></div></div><div id="map">rp_evocity_v33x</div></header>
+<main><div id="copy"><div class="tag" id="tag"></div><h1 id="title"></h1><p id="hint"></p></div><div id="dots"><span id="counter"></span></div></main>
+<footer><div id="status"><span id="label">Connecting to EvoCity…</span><span id="count"></span></div><div id="track"><div id="bar"></div></div></footer>
+<script>
+var tips=[
+["Getting started","Welcome to<br>EvoCity.","Press F4 to find a job, browse the market or start a delivery. Your inventory is under Tab."],
+["Fast Cash","Travel light.","Look at an ATM and press E to deposit cash. You drop 20% of your wallet when you die. Savings stay safe."],
+["City garage","Share the keys.","Left-click to lock your car and right-click to unlock it. Stand near a friend and use /CarKey with their name to share access."],
+["Backroom business","Keep it cool.","A powered printer overheats after an hour. Fit a cooling fan and check F4 Overview while you’re away."],
+["Property","Open for business.","Use /ShopCounter at your shop door, then again at the counter. Customers can press E to browse your stock."],
+["Freight","Lunch on<br>the move.","Take a deli sandwich to the depot for a stamp. Track Lunch service in F4 Freight and hand it in for $95."],
+["Street smarts","Dress the part.","Switching to Keys leaves equipped weapons visible. Use Unequip in your inventory to pack them away in five seconds."],
+["Camera","A new angle.","Open F4 Overview and choose Toggle view. Change your camera height and distance under Tab, Settings, Third Person."]];
+var palettes=[["#15586b","#ffb075","#ffe1a1","#8ef3cd"],["#274a79","#e59585","#ffdcb6","#ffc591"],["#10223e","#406e8b","#e6f9fe","#91ddff"],["#342744","#ee8962","#fff1a4","#ffbc8c"]];
+function el(id){return document.getElementById(id)}
+function add(group,type,attrs){var q=document.createElementNS("http://www.w3.org/2000/svg",type);for(var k in attrs)q.setAttribute(k,attrs[k]);el(group).appendChild(q)}
+function rect(g,x,y,w,h,c,o){add(g,"rect",{x:x,y:y,width:w,height:h,fill:c,opacity:o})}
+var seed=77;function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+for(var a=0;a<130;a++)rect("stars",rand()*1600,rand()*440,2,2,"#fff",rand()*.58)
+for(var l=0;l<3;l++)for(var x=0;x<1600;){
+var w=24+Math.floor(rand()*61),y=490+Math.floor(rand()*150)-l*3;
+if(x>700&&x<990||x>1290)y-=Math.floor(rand()*220);
+var c=["#426073","#213e52","#122738"][l];
+rect("town",x,y,w,696-y,c,1);rect("town",x+6,y-12,w*.53,13,c,1);
+if(rand()>.54)rect("town",x+9,y-48,2,48,c,1);
+rect("town",x+4,y+8,w-8,679-y,"url(#windows)",rand()*.56);x+=w+rand()*14}
+for(a=0;a<500;a++)rect("water",rand()*1600,698+rand()*187,rand()*70,1+rand()*2,a%4?"#9ad7e8":"#ffca80",rand()*.38)
+for(a=0;a<=30;a++){var t=a/30,x=945+590*t-25*t*t,y=436+722*t-818*t*t;rect("cables",x,y,1.7,655-x*.028-y,"#0a1826",1)}
+var dots=[],index=0;for(a=0;a<tips.length;a++)dots.push(el("dots").appendChild(document.createElement("i")))
+function show(i){var v=tips[i],p=palettes[i%4];el("title").innerHTML=v[1];el("tag").textContent=v[0];el("hint").textContent=v[2];el("counter").textContent="0"+(i+1)+" / 08";
+el("top").setAttribute("stop-color",p[0]);el("base").setAttribute("stop-color",p[1]);el("sun").setAttribute("fill",p[2]);el("sun").setAttribute("cy",[328,400,211,375][i%4]);el("sun").setAttribute("r",[145,176,70,128][i%4]);document.body.style.setProperty("--accent",p[3]);
+for(var j=0;j<dots.length;j++)dots[j].className=j===i?"on":""}
+show(0);setInterval(function(){el("copy").style.opacity=0;setTimeout(function(){index=(index+1)%tips.length;show(index);el("copy").style.opacity=1},400)},8000);
+var total=0,left=null;
+function update(){if(total>0&&left!==null){var n=Math.min(total,Math.max(0,total-left));el("count").textContent=n+" / "+total+" files";el("bar").style.animation="none";el("bar").style.width=n*100/total+"%"}}
+window.GameDetails=function(name,url,map){if(map)el("map").textContent=map;if(name)el("label").textContent=name};
+window.SetStatusChanged=function(s){el("label").textContent=s};
+window.DownloadingFile=function(f){el("label").textContent="Downloading "+String(f).split("/").pop()};
+window.SetFilesTotal=function(n){total=Number(n);update()};
+window.SetFilesNeeded=function(n){left=Number(n);update()};
+</script></html>
